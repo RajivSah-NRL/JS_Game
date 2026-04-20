@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skyloom Reef</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <canvas id="gameCanvas" aria-label="Skyloom Reef game canvas"></canvas>
+
+      <section class="hud" aria-live="polite">
+        <div class="hud__title">
+          <span class="eyebrow">Original JS Game</span>
+          <h1>Skyloom Reef</h1>
+          <p>Herd echo motes and close bloom loops before the sky reef falls to blight.</p>
+        </div>
+
+        <div class="hud__stats">
+          <div class="stat-card">
+            <span>Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Combo</span>
+            <strong id="comboValue">x1.0</strong>
+          </div>
+          <div class="stat-card">
+            <span>Season</span>
+            <strong id="seasonValue">1</strong>
+          </div>
+        </div>
+
+        <div class="meters">
+          <label>
+            <span>Skiff Energy</span>
+            <div class="meter"><div id="energyFill" class="meter__fill meter__fill--energy"></div></div>
+          </label>
+          <label>
+            <span>Reef Stability</span>
+            <div class="meter"><div id="stabilityFill" class="meter__fill meter__fill--stability"></div></div>
+          </label>
+          <label>
+            <span>Season Bloom</span>
+            <div class="meter"><div id="seasonFill" class="meter__fill meter__fill--season"></div></div>
+          </label>
+        </div>
+      </section>
+
+      <section id="overlay" class="overlay overlay--visible">
+        <div class="overlay__panel">
+          <div class="art-card">
+            <img
+              id="coverArt"
+              src="assets/skyloom-reef-cover.png"
+              alt="Skyloom Reef illustrated cover art"
+            />
+          </div>
+
+          <div class="overlay__copy">
+            <span class="eyebrow">Living Sky Cartography</span>
+            <h2 id="overlayTitle">Weave The Reef Back To Life</h2>
+            <p id="overlayText">
+              Guide your skiff through a floating coral storm. Gather drifting echo motes, then trace a
+              loop through ancient nodes to bloom a sanctuary around them.
+            </p>
+
+            <div class="overlay__instructions">
+              <div>
+                <strong>Steer</strong>
+                <span>Mouse or WASD</span>
+              </div>
+              <div>
+                <strong>Weave</strong>
+                <span>Hold Left Mouse or E</span>
+              </div>
+              <div>
+                <strong>Dash</strong>
+                <span>Space</span>
+              </div>
+              <div>
+                <strong>Pause</strong>
+                <span>P</span>
+              </div>
+            </div>
+
+            <div class="overlay__actions">
+              <button id="startButton" class="button button--primary" type="button">Begin Skyloom</button>
+              <button id="restartButton" class="button button--ghost" type="button">Restart Run</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="toast" class="toast"></div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
